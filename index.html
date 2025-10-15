@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 Steuerung</title>
+<link rel="manifest" href="manifest.json">
+<style>
+    body { font-family: Arial; text-align:center; margin:20px; }
+    #luxValue, #motorStatus { width:200px; padding:5px; margin:10px auto; font-size:20px; color:white; }
+    button { margin:5px; padding:10px 15px; font-size:16px; }
+</style>
+</head>
+<body>
+
+<h1>ESP32 Steuerung</h1>
+
+<p style="color:red; font-weight:bold;">
+  Hinweis: Auf iOS bitte diese App in <strong>Safari</strong> öffnen, nicht über den Home Screen.
+</p>
+
+<button id="connectBtn">Verbinden</button>
+<div id="luxValue" style="background-color: grey;">Lux: ---</div>
+
+<button onclick="sendMotorCommand('FORWARD')">FORWARD</button>
+<button onclick="sendMotorCommand('BACKWARD')">BACKWARD</button>
+<button onclick="sendMotorCommand('STOP')">STOP</button>
+
+<div>
+  Geschwindigkeit: <input type="range" min="0" max="100" value="100" onchange="setSpeed(this.value)">
+</div>
+
+<div id="motorStatus" style="background-color: lightgrey;">Motor: STOP</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
