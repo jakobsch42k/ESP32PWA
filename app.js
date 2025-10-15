@@ -8,10 +8,10 @@ const SENSOR_UUID = 'abcdefab-1234-1234-1234-abcdefabcdef';
 const MOTOR_UUID = 'fedcba98-7654-3210-7654-abcdefabcdef';
 
 document.getElementById('connectBtn').addEventListener('click', async () => {
-    if (!navigator.bluetooth) {
-        alert('Web Bluetooth nicht verfügbar. Bitte Safari auf iOS verwenden.');
-        return;
-    }
+//   if (!navigator.bluetooth) {
+//       alert('Web Bluetooth nicht verfügbar. Bitte Safari auf iOS verwenden.');
+//       return;
+//    }
 
     try {
         device = await navigator.bluetooth.requestDevice({
@@ -61,3 +61,4 @@ async function setSpeed(value) {
     if (!motorChar) return;
     await motorChar.writeValue(new TextEncoder().encode(`SPEED:${value}`));
 }
+
